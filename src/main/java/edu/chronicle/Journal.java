@@ -82,4 +82,14 @@ public final class Journal {
         }
         return Collections.unmodifiableList(matches);
     }
+    public List<String> list(int limit) throws IOException {
+        if (limit <= 0) {
+            throw new IllegalArgumentException("Limit must be a positive integer");
+        }
+        List<String> all = list(); // используем существующий метод для чтения
+        if (limit >= all.size()) {
+            return all;
+        }
+        return all.subList(all.size() - limit, all.size());
+    }
 }
